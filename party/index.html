@@ -91,7 +91,7 @@
   .loc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
   .loc-head .socials{margin:4px 0 0;flex:none}
   /* deadline */
-  .deadline{display:flex;align-items:center;justify-content:center;gap:10px;max-width:520px;margin:clamp(26px,5vw,44px) auto 0;background:var(--sage-soft);color:var(--sage-deep);border:1px solid rgba(95,110,84,.35);border-radius:999px;padding:12px 22px;font-weight:500;letter-spacing:.02em;text-align:center}
+  .deadline{display:flex;align-items:center;justify-content:center;gap:10px;max-width:92vw;width:max-content;margin:clamp(26px,5vw,44px) auto 0;background:var(--sage-soft);color:var(--sage-deep);border:1px solid rgba(95,110,84,.35);border-radius:999px;padding:12px 22px;font-weight:500;letter-spacing:.02em;text-align:center;white-space:nowrap;font-size:clamp(.74rem,3.4vw,1rem)}
   .deadline svg{width:18px;height:18px;flex:none}
   /* form */
   .rsvp{max-width:540px;margin:0 auto;text-align:left}
@@ -189,7 +189,7 @@
 
   <div class="wrap">
 
-    <div class="deadline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg><span>Anmeldung bis 31. März 2027</span></div>
+    <div class="deadline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg><span>Zusage bis spätestens 31. März 2027</span></div>
 
     <section id="anmeldung">
       <div class="eyebrow">Anmeldung</div>
@@ -208,8 +208,8 @@
         <div class="field">
           <span class="q">Nimmst du teil?</span>
           <div class="chips">
-            <label class="chip"><input type="radio" name="attend" id="attend-yes"><span>Ja, nehme teil</span></label>
-            <label class="chip"><input type="radio" name="attend" id="attend-no"><span>Nein, nehme nicht teil</span></label>
+            <label class="chip"><input type="radio" name="attend" id="attend-yes"><span>Ja, ich sage zu</span></label>
+            <label class="chip"><input type="radio" name="attend" id="attend-no"><span>Ich muss leider absagen</span></label>
           </div>
         </div>
 
@@ -250,7 +250,7 @@
               <label class="chip"><input type="radio" name="program" id="program-no"><span>Nein</span></label>
             </div>
             <div class="witnesses">
-              <p class="w-intro">Super! Bitte meldet euch bei unseren Trauzeugen:</p>
+              <p class="w-intro">Super! Bitte meldet euch bei einem unserer Trauzeugen:</p>
             <div class="witness">
               <span class="w-name">Jasmine</span>
               <a class="social" href="mailto:jassi.wi@gmx.at" aria-label="E-Mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></a>
