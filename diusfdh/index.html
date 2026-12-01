@@ -87,6 +87,7 @@ svg text{pointer-events:none}
 #plan.focus.zoomed .tbl.sel .lbl{opacity:1}
 .lbl.me{font-weight:500;fill:#000}
 #plan.focus .tbl:not(.sel){opacity:.4}
+#plan.focus .tbl.sel .lbl{paint-order:stroke;stroke:#fbfaf6;stroke-width:6px;stroke-linejoin:round}
 
 /* ---------- Detailkarte ---------- */
 #sheet{flex:none;max-height:44%;overflow:auto;background:var(--paper);border-top:1px solid var(--line);
@@ -360,6 +361,9 @@ function pulse(cx,cy,r0,r1,col,sw){
 function render(doFly){
   svg.classList.toggle('focus',st.t!=null);
   while(fxG.firstChild)fxG.removeChild(fxG.firstChild);
+  /* ausgewählten Tisch (samt Namen) nach vorne holen: im SVG gilt die Zeichenreihenfolge */
+  TABLES.forEach(function(T){if(T.n!==st.t)svg.insertBefore(tblG[T.n],fxG);});
+  if(st.t!=null&&tblG[st.t])svg.insertBefore(tblG[st.t],fxG);
   TABLES.forEach(function(T){
     tblG[T.n].classList.toggle('sel',st.t===T.n);
     for(var i=0;i<T.seats;i++){
