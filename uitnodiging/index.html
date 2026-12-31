@@ -275,11 +275,11 @@
           <textarea id="rsvp-notes" rows="3" placeholder="Wat we nog moeten weten?"></textarea>
         </div>
 
-        <div class="consent"><label><input type="checkbox" id="rsvp-consent"><span>Ik heb de <a href="../privacy/#datenschutz" target="_blank" rel="noopener">privacyverklaring</a> gelezen en geef toestemming om mijn gegevens (ook over allergenen en onverdraagzaamheden) te verwerken voor de planning van de bruiloft, inclusief het zitplan.</span></label></div>
+        <div class="consent" id="consent-wrap" hidden><label><input type="checkbox" id="rsvp-consent"><span>Ik geef toestemming om mijn opgave over allergenen of onverdraagzaamheden te verwerken voor de planning van het eten (<a href="../privacy/#datenschutz" target="_blank" rel="noopener">privacy</a>).</span></label></div>
 
         <p class="form-error" id="rsvp-error" hidden></p>
         <button class="btn submit" type="submit" id="rsvp-submit" disabled>Versturen</button>
-        <p class="form-note">Je gegevens gebruiken we alleen voor de trouwplanning.</p>
+        <p class="form-note">Je gegevens gebruiken we alleen voor de trouwplanning. <a href="../privacy/#datenschutz" target="_blank" rel="noopener">Privacy</a></p>
       </form>
 
       <div class="rsvp-result" id="rsvp-result" hidden>
@@ -339,14 +339,25 @@
     }
     function valid(){
       var a=attend(); if(a==='') return false;
-      var cons=f.querySelector('#rsvp-consent'); if(cons&&!cons.checked) return false;
+      if(consentNeeded()){ var cons=f.querySelector('#rsvp-consent'); if(cons&&!cons.checked) return false; }
       var attending=(a==='yes');
       var ps=f.querySelectorAll('.person');
       for(var i=0;i<ps.length;i++){ if(!personValid(ps[i], attending)) return false; }
       if(attending){ if(!f.querySelector('input[name="program"]:checked')) return false; }
       return true;
     }
-    function update(){ if(!sending) submit.disabled=!valid(); }
+    function consentNeeded(){
+      if(attend()!=='yes') return false;
+      var al=f.querySelectorAll('.p-allergy');
+      for(var i=0;i<al.length;i++){ if(al[i].value.trim()) return true; }
+      return false;
+    }
+    function syncConsent(){
+      var w=f.querySelector('#consent-wrap'); if(!w) return;
+      var need=consentNeeded(); w.hidden=!need;
+      if(!need){ var c=f.querySelector('#rsvp-consent'); if(c) c.checked=false; }
+    }
+    function update(){ syncConsent(); if(!sending) submit.disabled=!valid(); }
     var consBox=f.querySelector('#rsvp-consent'); if(consBox) consBox.addEventListener('change',update);
     function updateAddBtn(){ if(!addBtn) return;
       addBtn.style.display=(f.querySelectorAll('.person').length>=MAX)?'none':''; }
