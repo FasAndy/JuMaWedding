@@ -4,9 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>J&amp;M 20.08.2027</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/fonts.css">
 <style>
   :root{
     --cream:#f1ece1; --cream-hi:#f8f5ee; --paper:#fbfaf6;
@@ -81,6 +79,7 @@
   footer{text-align:center;padding:56px 22px 48px;margin-top:40px}
   footer .names{font-family:"Cormorant Garamond",serif;font-size:2rem;color:var(--brown)}
   footer .date{letter-spacing:.2em;font-size:.85rem;color:var(--muted);margin-top:6px}
+  footer .legal{margin-top:18px;font-size:.8rem}footer .legal a{color:var(--muted)}
   footer svg{width:20px;height:20px;color:var(--sage);margin-bottom:10px}
 
   .loc-photo img{width:100%;height:100%;object-fit:cover;display:block}
@@ -125,6 +124,7 @@
   .submit{border:0;cursor:pointer;font:inherit;font-size:.95rem;margin-top:4px}
   .btn.submit:disabled{opacity:.45;cursor:not-allowed;background:var(--sage-deep)}
   .form-note{font-size:.8rem;color:var(--muted);margin-top:12px;font-style:italic;text-align:center}
+  .consent{margin:22px 0 14px}.consent label{display:flex;gap:11px;align-items:flex-start;font-size:.88rem;line-height:1.5;color:var(--ink);cursor:pointer}.consent input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--sage-deep);cursor:pointer}
   /* accommodation */
   .u-teaser{text-align:center;max-width:520px;margin:0 auto 18px}
   .u-link{color:inherit;text-decoration:underline;text-decoration-color:var(--sage-deep);text-underline-offset:3px}
@@ -275,6 +275,8 @@
           <textarea id="rsvp-notes" rows="3" placeholder="Wat we nog moeten weten?"></textarea>
         </div>
 
+        <div class="consent"><label><input type="checkbox" id="rsvp-consent"><span>Ik heb de <a href="../privacy/#datenschutz" target="_blank" rel="noopener">privacyverklaring</a> gelezen en geef toestemming om mijn gegevens (ook over allergenen en onverdraagzaamheden) te verwerken voor de planning van de bruiloft, inclusief het zitplan.</span></label></div>
+
         <p class="form-error" id="rsvp-error" hidden></p>
         <button class="btn submit" type="submit" id="rsvp-submit" disabled>Versturen</button>
         <p class="form-note">Je gegevens gebruiken we alleen voor de trouwplanning.</p>
@@ -337,6 +339,7 @@
     }
     function valid(){
       var a=attend(); if(a==='') return false;
+      var cons=f.querySelector('#rsvp-consent'); if(cons&&!cons.checked) return false;
       var attending=(a==='yes');
       var ps=f.querySelectorAll('.person');
       for(var i=0;i<ps.length;i++){ if(!personValid(ps[i], attending)) return false; }
@@ -344,6 +347,7 @@
       return true;
     }
     function update(){ if(!sending) submit.disabled=!valid(); }
+    var consBox=f.querySelector('#rsvp-consent'); if(consBox) consBox.addEventListener('change',update);
     function updateAddBtn(){ if(!addBtn) return;
       addBtn.style.display=(f.querySelectorAll('.person').length>=MAX)?'none':''; }
     function wireMeal(node){ counter++; var r=node.querySelectorAll('.meal-chips input[type=radio]');
@@ -559,6 +563,7 @@
     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
     <div class="names">Julia &amp; Marc</div>
     <div class="date">20 · 08 · 2027</div>
+    <div class="legal"><a href="../privacy/">Colofon &amp; privacy</a></div>
   </footer>
 
 </body>
